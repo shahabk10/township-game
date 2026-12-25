@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.2.0] - 2026-12-25
+
+### Fixed
+- Menu/overlay scrolling: in horizontal (landscape) orientation the menu was cut in half with no way to reach the rest. Menus, mode select, results, record and build cards now scroll vertically (touch + wheel) in portrait and landscape; nothing is cut off. Gameplay and copyright unchanged.
+
 All notable changes to TOWNSHIP are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/),
 and versions follow the public release history of the game.

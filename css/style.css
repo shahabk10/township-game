@@ -1420,3 +1420,37 @@
     .recordStrip{animation:none}
     .xpFill{transition:none}
   }
+
+  /* ============================================================
+     SCROLLING FIX (2026-12-25, Sahib): in horizontal/landscape
+     the menu was cut in half with no way to reach the rest.
+     Menus and overlays now scroll vertically (touch + wheel);
+     the game canvas itself stays fixed. Nothing is cut off:
+     every menu option, mode card and button is reachable by
+     scrolling, in portrait and landscape alike.
+     ============================================================ */
+  .overlay{overflow-y:auto;-webkit-overflow-scrolling:touch;
+    touch-action:pan-y;overscroll-behavior:contain}
+  .overlay .sheet{max-height:none}
+  #menu{overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+  #menu .sheet{height:auto;min-height:100dvh;max-height:none;overflow:visible;
+    justify-content:flex-start}
+  #menuHome,#menuPlay{flex:none}
+  #menuPlay{height:auto;max-height:none}
+  #menuPlay.show{display:flex;flex-direction:column;gap:.55rem}
+  #menu .modeRow{flex:none}
+  #menu .modeCard .modeArt{flex:none;height:158px}
+  #cards{overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+  #results .sheet,#record .sheet{height:auto;max-height:none;overflow:visible}
+  #results,#record{align-items:flex-start}
+  #splash{overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+  /* Short landscape phones: compact spacing, full scroll reach */
+  @media (orientation:landscape) and (max-height:600px){
+    #menu .sheet{padding:.7rem 1rem calc(1rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .gameTitle{font-size:clamp(2rem,8dvh,3rem)}
+    .tagline{margin:.5rem 0 .8rem}
+    .menuOpt{padding:.6rem .9rem}
+    .modeHero img{height:120px}
+    #menu .modeCard .modeArt{height:96px}
+    #menuPlay{margin:0 auto}
+  }
