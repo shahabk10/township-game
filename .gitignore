@@ -1,0 +1,21 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Local test / build artefacts
+node_modules/
+dist/
+*.log
+*.tmp
+*.zip
+
+# Muse sync metadata (never publish)
+*.muse-github-snapshot-sync.json
+*.muse-github-snapshot-sync.json.tmp-*
